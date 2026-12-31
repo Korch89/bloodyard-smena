@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17151a">
+<title>Bloodyard: Кровавый двор, 18+</title>
+<link rel="stylesheet" href="style.css">
+<script>
+// Возраст спрашивает главная. #18 - ответ оттуда: встроенный браузер Инстаграма может не дать его запомнить.
+let adult = location.hash === "#18";
+try { adult = adult || localStorage.getItem("18") === "da"; } catch {}
+if (!adult) location.replace("index.html" + location.search);
+</script>
+</head>
+<body class="phone">
+<main>
+<div class="fight">
+<video id="fight" src="telefon/boy.mp4" poster="telefon/boy.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-label="Бой из игры: дворник отбивается от толпы зомби"></video>
+<img src="telefon/logo.webp" width="800" height="233" alt="Bloodyard">
+</div>
+<h1>Зомби лезут во двор. Дядя Толя против всех</h1>
+<p>Это игра для компьютера. Открывается в браузере, скачивать ничего не надо. Первая смена бесплатно.</p>
+<a class="do main" id="bot" href="#bot">Напомнить, когда буду за компьютером</a>
+<p class="small" id="botnote">Бот в Телеграме спросит время и пришлёт ссылку.</p>
+<button class="do" id="send">Отправить себе или другу</button>
+<button class="do" id="copy">Скопировать ссылку</button>
+<p class="small" id="said" role="status"></p>
+<p class="type">Или набери на компьютере<b>korch89.github.io/bloodyard-smena</b></p>
+<p class="small"><a href="igra/" id="pc">Я уже за компьютером</a></p>
+</main>
+<footer><p>Проба для друзей, ссылку дальше не отдавать. 18+</p></footer>
+<script>
+const SITE = "https://korch89.github.io/bloodyard-smena/";
+const BOT = ""; // имя бота без @. Пусто - кнопки нет, главная - «Отправить себе»
+const $ = (id) => document.getElementById(id);
+const from = (new URLSearchParams(location.search).get("ot") || "").replace(/[^a-z0-9_]/gi, "").slice(0, 20) || "tel"; // откуда пришёл: ?ot=inst
+const link = (how) => `${SITE}?ot=${from}-${how}`;
+const say = (text) => { $("said").textContent = text; };
+
+if (BOT) $("bot").href = `https://t.me/${BOT}?start=${from}-bot`;
+else {
+	$("bot").remove();
+	$("botnote").remove();
+	$("send").classList.add("main");
+}
+const count = (step) => {
+	try { if (localStorage.getItem("schet-" + step)) return; localStorage.setItem("schet-" + step, "1"); } catch {}
+	try { navigator.sendBeacon(`schet?e=${step}&ot=${from}`); } catch {}
+};
+count("telefon");
+
+async function copy(how) {
+	try {
+		await navigator.clipboard.writeText(link(how));
+		say("Ссылка скопирована. Вставь её в любой чат с собой.");
+	} catch { // не дали буфер: ссылку можно выделить пальцем
+		say("Скопируй вручную: " + link(how));
+	}
+}
+$("copy").onclick = () => { count("kop"); copy("kop"); };
+$("send").onclick = async () => {
+	count("sebe");
+	if (!navigator.share) return copy("sebe");
+	try {
+		await navigator.share({ title: "Bloodyard", text: "Bloodyard: отбиваемся от зомби во дворе. Открыть на компьютере:", url: link("sebe") });
+	} catch (e) {
+		if (e.name !== "AbortError") copy("sebe"); // AbortError - сам закрыл меню
+	}
+};
+$("pc").href += location.search + "#18";
+
+const fight = $("fight");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) fight.play().catch(() => {}); // при экономии заряда не даст: останется картинка
+fight.onclick = () => fight.paused ? fight.play() : fight.pause();
+</script>
+</body>
+</html>

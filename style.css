@@ -1,0 +1,66 @@
+:root { --paper: #f3e6c4; --ink: #2a2622; --red: #a81c1c; --night: #17151a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 17px/1.55 "PT Sans", "Segoe UI", system-ui, sans-serif; }
+main { max-width: 760px; margin: 32px auto; padding: 32px clamp(18px, 5vw, 48px); background: var(--paper); border-radius: 4px; }
+h1 { margin: 0 0 4px; color: var(--red); font-size: 30px; line-height: 1.2; }
+h2 { margin: 28px 0 6px; font-size: 20px; }
+p, li { overflow-wrap: anywhere; }
+a { color: var(--red); }
+.when { margin: 0 0 20px; opacity: .75; }
+mark { background: #ffd84d; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 8px; border: 1px solid #bfae83; text-align: left; vertical-align: top; }
+footer { max-width: 760px; margin: 0 auto 32px; padding: 0 clamp(18px, 5vw, 48px); color: #cfc6b4; font-size: 15px; }
+footer a { color: #ffb4a8; margin-right: 14px; }
+.gate { text-align: center; }
+.gate .age { font-size: 72px; font-weight: 700; color: var(--red); line-height: 1; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 24px 0 8px; }
+.row button { flex: 1 1 220px; min-height: 56px; border: 0; border-radius: 6px; font: inherit; font-weight: 700; font-size: 18px; color: #fff; background: #4b5a5e; cursor: pointer; }
+.row button.yes { background: var(--red); }
+/* Главная с обложкой: на компьютере рядом, на телефоне сверху */
+.cover { display: grid; grid-template: "pic main" 1fr "pic foot" auto / auto minmax(320px, 460px); justify-content: center; column-gap: clamp(24px, 4vw, 64px); min-height: 100vh; padding: 24px; }
+.cover #pic { grid-area: pic; align-self: center; width: auto; height: auto; max-width: min(100%, 56vw); max-height: calc(100vh - 48px); border-radius: 4px; }
+.cover main { grid-area: main; align-self: center; margin: 0; padding: 32px; }
+.cover footer { grid-area: foot; margin: 0; padding: 0; text-align: center; }
+@media (max-width: 860px) {
+	.cover { display: block; padding: 0; }
+	.cover #pic { display: block; width: 100%; max-width: 560px; max-height: none; margin: 0 auto; border-radius: 0; }
+	.cover main { max-width: 560px; margin: 0 auto 20px; padding: 20px 18px; border-radius: 0; }
+	.cover .age { font-size: 48px; }
+	.cover footer { padding: 0 18px 24px; }
+}
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
+@media (max-width: 640px) { /* широкая таблица политики - столбиком */
+	.wide tr { display: block; margin-bottom: 14px; }
+	.wide td { display: block; }
+	.wide tr:first-child { display: none; }
+	.wide td::before { content: attr(data-t) ": "; font-weight: 700; }
+}
+
+/* Страница для телефона: telefon.html */
+@font-face { font-family: "Russo One"; src: url("telefon/RussoOne-Regular.ttf"); font-display: swap; }
+.phone { color: #f3e6c4; }
+.phone main { max-width: 480px; margin: 0 auto; padding: 0 16px 8px; background: none; border-radius: 0; text-align: center; }
+.fight { position: relative; margin: 0 -16px; }
+.fight video { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.fight::after { content: ""; position: absolute; inset: 65% 0 0; background: linear-gradient(transparent, var(--night)); pointer-events: none; }
+.fight img { position: absolute; z-index: 1; left: 50%; bottom: -10px; width: 66%; height: auto; transform: translateX(-50%); pointer-events: none; }
+.phone h1 { margin: 22px 0 8px; color: inherit; font: 400 23px/1.25 "Russo One", sans-serif; text-wrap: balance; }
+.phone p { margin: 0 0 16px; text-wrap: pretty; }
+.do { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin: 0 0 10px; padding: 8px 14px; border: 2px solid #6b6156; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; line-height: 1.25; text-decoration: none; cursor: pointer; }
+.do.main { min-height: 60px; border-color: var(--red); background: var(--red); color: #fff; font-size: 18px; }
+.do:active { transform: translateY(1px); filter: brightness(1.15); }
+.phone .small { color: #cfc6b4; font-size: 15px; }
+.phone .small a { display: inline-block; padding: 10px; color: #ffb4a8; }
+#said:empty { display: none; }
+.type { padding-top: 14px; }
+.type b { display: block; font: 400 34px/1.2 "Russo One", sans-serif; color: #ffd84d; }
+
+/* Касса: kupit.html, oplata.html, klyuch.html */
+.field { display: block; margin: 20px 0 14px; font-weight: 700; }
+.field input { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 8px 14px; border: 2px solid #8a7a52; border-radius: 6px; background: #fffaf0; color: inherit; font: inherit; font-size: 18px; }
+.field input:focus { outline: 3px solid #ffd84d; border-color: var(--ink); }
+.tick { display: flex; gap: 10px; align-items: flex-start; }
+.tick input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--red); }
+.key { margin: 8px 0 18px; padding: 14px; background: #fffaf0; border: 2px dashed var(--red); font: 700 clamp(18px, 5vw, 26px)/1.3 ui-monospace, Menlo, Consolas, monospace; text-align: center; user-select: all; }
+[hidden] { display: none !important; }
