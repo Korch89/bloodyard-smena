@@ -30,7 +30,7 @@
 <button class="yes" id="yes">Да, мне есть 18</button>
 <button id="no">Нет</button>
 </div>
-<p class="when">Ответ запомнит только этот браузер, нам он не отправляется.</p>
+<p class="when">Ответ запомнит этот браузер. Нам уходит только число ответов, без имён.</p>
 </div>
 <div id="play" hidden>
 <h1>Bloodyard: Кровавый двор</h1>
@@ -63,10 +63,17 @@ const count = (step) => {
 	try { navigator.sendBeacon(`schet?e=${step}&ot=${from}`); } catch {}
 };
 count("voshel");
+try { if (from !== "-") localStorage.setItem("ot", from); } catch {} // вернётся без метки и купит - касса запишет, откуда пришёл
+const age = (step) => {
+	if (full) return; // из полной присылают уже игравших
+	if (step !== "vopros") try { if (localStorage.getItem("otvet")) return; localStorage.setItem("otvet", step); } catch {} // передумал - считаем первый ответ
+	count(step + (phone ? "_tel" : ""));
+};
 if (phone) document.getElementById("go").textContent = "Смотреть";
 let known = false;
 try { known = localStorage.getItem("18") === "da"; } catch {}
 // Не перебрасываем сами: иначе до оферты и контактов внизу не добраться.
+if (!known) age("vopros");
 if (known) {
 	document.getElementById("ask").hidden = true;
 	document.getElementById("play").hidden = false;
@@ -77,10 +84,12 @@ if (known) {
 }
 document.getElementById("go").onclick = () => location.assign(game);
 document.getElementById("yes").onclick = () => {
+	age("da");
 	try { localStorage.setItem("18", "da"); } catch {}
 	location.assign(after);
 };
 document.getElementById("no").onclick = () => {
+	age("net");
 	document.getElementById("ask").hidden = true;
 	document.getElementById("bye").hidden = false;
 };
