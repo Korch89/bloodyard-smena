@@ -31,6 +31,17 @@ footer a { color: #ffb4a8; margin-right: 14px; }
 	.cover footer { padding: 0 18px 24px; }
 }
 button:focus-visible, a:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
+@media (max-width: 860px) and (max-height: 760px) { /* в Телеграме и Safari высоты мало: вопрос о возрасте и обе кнопки видны без прокрутки */
+	.cover:has(#ask:not([hidden])) #pic { max-height: 50vh; max-height: 50svh; object-fit: cover; object-position: 50% 100%; }
+	.cover main { padding: 10px 16px; }
+	.cover .age { font-size: 30px; line-height: 1.1; }
+	.cover #ask h1 { font-size: 22px; margin: 2px 0 6px; }
+	.cover #ask p { margin: 6px 0; font-size: 16px; line-height: 1.35; }
+	.cover #ask .row { margin: 10px 0 6px; }
+	.cover #ask .row button { flex: 1 1 130px; }
+}
+@media (max-width: 860px) and (max-height: 430px) { .cover:has(#ask:not([hidden])) #pic { max-height: 20vh; max-height: 20svh; object-position: 50% 78%; } } /* телефон лёжа */
+
 @media (max-width: 640px) { /* широкая таблица политики - столбиком */
 	.wide tr { display: block; margin-bottom: 14px; }
 	.wide td { display: block; }
